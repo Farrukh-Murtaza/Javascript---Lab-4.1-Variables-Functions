@@ -38,3 +38,32 @@ const result = formatFullName(firstName, lastName);
 alert(result)
 
 // ================================================================================================ //
+
+// Task 2: Mathematical Operations with Multiple Parameters
+// 1- Write a function called calculateTotalCost that takes three parameters: price, quantity, and taxRate.
+// 2- The function should calculate the total cost of items, including tax. Use the formula: totalCost = (price * quantity) * (1 + taxRate).
+// 3- Ensure that price, quantity, and taxRate are all valid numbers. 
+// If any are invalid, return a string: “Invalid input.”
+
+
+const calculateTotalCost = (price,quantity,taxRate) => {
+
+    if(price === undefined|| quantity === undefined|| taxRate === undefined){
+        alert("Invalid input.Refresh to Try again")
+    }
+
+    let subTotal = price * quantity;
+    let taxAmount =  subTotal * taxRate/100;
+
+    return subTotal + taxAmount;
+}
+
+const price = Number(prompt("Enter the product price."));
+const quantity = Number(prompt("Enter the product quantity."))
+const taxRate = Number(prompt("Enter the product taxRate."))
+
+
+const result = calculateTotalCost(price,quantity,taxRate);
+alert(`Total : ${result}`);
+
+// ================================================================================================ //
