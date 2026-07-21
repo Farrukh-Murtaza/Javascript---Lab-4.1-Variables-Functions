@@ -67,3 +67,33 @@ const result = calculateTotalCost(price,quantity,taxRate);
 alert(`Total : ${result}`);
 
 // ================================================================================================ //
+
+
+// Task 3: Functions with Conditional Logic
+// Write a function called checkEligibility that takes two parameters: age and isEmployed. 
+// The function should check if a person is eligible for a program based on the following rules:
+// If the person is over 18 and employed, they are eligible.
+// If the person is over 18 but unemployed, they are conditionally eligible.
+// If the person is 18 or younger, they are not eligible.
+// Return an appropriate string message for each scenario.
+
+const checkEligibility = (age ,isEmployed ) => {
+
+    if(age > 18 && isEmployed){
+        alert("Your are eligible")
+    }else if(age > 18 && !isEmployed ){
+        alert('You are conditionally eligible');
+    }else if(age <= 18){
+        alert('You are not eligible');
+    }
+
+}
+
+const age = Number(prompt("Enter your age?"));
+const userInput = prompt("Are you employed.Type 'true' or 'false'");
+const isTrue = (userInput?.toLowerCase() === "true");
+
+let result = checkEligibility(age, isTrue);
+alert(result);
+
+// ================================================================================================ //
