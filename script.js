@@ -1,0 +1,40 @@
+// Task 1: Flexible String Manipulation with Functions
+// 1- Create a function called formatFullName that takes two parameters: firstName and lastName. 
+// The function should return the full name in the format lastName, firstName.
+// 2- Format the firstName and lastName so that the first letter of each is always capatilized.
+// 3- Add a condition that checks if either the first or last name is missing. If so, return a string saying “Invalid name input.”
+
+
+const formatFullName = (firstName , lastName) => {
+    console.log(firstName, lastName)
+   
+    let message = "";
+
+    if(firstName === ""){
+        message += "First name is required."
+    }
+     if(lastName === ""){
+        message += "Last name is required."
+    }
+
+    
+
+    // validation if either any of the parameter is absent dont run the if block 
+    if(firstName !== "" && lastName !== ""){
+        let capFirstName = firstName[0].toUpperCase() + firstName.slice(1,firstName.length) ;
+        let capLastName = lastName[0].toUpperCase() + lastName.slice(1,lastName.length) ;
+        return `Welcome! ${capLastName} ${capFirstName}`;
+    }
+      return message;
+
+  
+};
+
+const firstName = prompt("Enter your firstname?");
+const lastName = prompt("Enter your lastname?");
+
+
+const result = formatFullName(firstName, lastName);
+alert(result)
+
+// ================================================================================================ //
